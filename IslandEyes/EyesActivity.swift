@@ -46,3 +46,11 @@ struct EyesLiveActivity: Widget {
         }
     }
 }
+#if WIDGET_EXTENSION
+@main
+struct EyesWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        EyesLiveActivity()
+    }
+}
+#endif
