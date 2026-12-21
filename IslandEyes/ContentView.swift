@@ -1,56 +1,170 @@
 import SwiftUI
 import ActivityKit
+import Combine
 
 struct ContentView: View {
     @State private var selectedStyle = "Kawaii"
+    @State private var selectedExpression = "Blink"
+    @State private var selectedAccessory = "None"
+    @State private var sleepMode = false
     @State private var isRunning = false
-    let styles = ["Kawaii", "Cat", "Mecha", "Odd Eye"]
+    @State private var activityID: String?
+
+    let styles = ["Kawaii", "Cat", "Mecha", "Odd Eye", "Rings", "Yuki"]
+    let expressions = ["Blink", "Happy", "Sleepy", "Hearts", "Stars"]
+    let accessories = ["None", "Medical", "Pirate", "Dark", "Cute"]
+
+    private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
+
+    private var currentState: EyesAttributes.ContentState {
+        EyesAttributes.ContentState(
+            style: selectedStyle,
+            expression: sleepMode ? "Sleepy" : selectedExpression,
+            accessory: selectedAccessory,
+            isSleeping: sleepMode
+        )
+    }
 
     var body: some View {
-        VStack(spacing: 24) {
-            Text("👀")
-                .font(.system(size: 80))
-            Text("Island Eyes")
-                .font(.largeTitle.bold())
-            Text("Free Dynamic Island anime eyes for iPhone")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            Picker("Eye Style", selection: $selectedStyle) {
-                ForEach(styles, id: \.self) { style in
-                    Text(style).tag(style)
+        ScrollView {
+            VStack(spacing: 20) {
+                Text("👀")
+                    .font(.system(size: 64))
+                Text("Island Eyes")
+                    .font(.largeTitle.bold())
+                Text("Free Dynamic Island anime eyes for iPhone")
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Text("100% free • No login • No payments")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.green)
+
+                Text(currentState.eyesText)
+                    .font(.system(size: 56))
+                Text(currentState.summaryText)
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+
+                sectionTitle("Eye Style")
+                chipGrid(options: styles, selection: $selectedStyle)
+
+                sectionTitle("Expression")
+                chipGrid(options: expressions, selection: $selectedExpression)
+                Text("Expressions cycle automatically every 30 seconds while running.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                sectionTitle("Eyepatch Accessory")
+                chipGrid(options: accessories, selection: $selectedAccessory)
+
+                Toggle("💤 Fatigue Sleep Mode", isOn: $sleepMode)
+                    .font(.headline)
+                    .padding(.vertical, 4)
+
+                HStack(spacing: 16) {
+                    Button("Start") { startEyes() }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .disabled(isRunning)
+                    Button("Stop") { stopEyes() }
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                        .disabled(!isRunning)
+                }
+
+                if isRunning {
+                    Text("Live Activity running — updating every 30 seconds")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
-            .pickerStyle(.segmented)
-            Button(isRunning ? "Stop" : "Start") {
-                isRunning ? stopEyes() : startEyes()
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .padding()
         }
-        .padding()
+        .onReceive(timer) { _ in
+            guard isRunning else { return }
+            advanceExpression()
+            updateEyes()
+        }
+        .onChange(of: selectedStyle) { _, _ in updateEyes() }
+        .onChange(of: selectedExpression) { _, _ in updateEyes() }
+        .onChange(of: selectedAccessory) { _, _ in updateEyes() }
+        .onChange(of: sleepMode) { _, isOn in
+            if isOn { selectedExpression = "Sleepy" }
+            updateEyes()
+        }
+    }
+
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title)
+            .font(.headline)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func chipGrid(options: [String], selection: Binding<String>) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 8)], spacing: 8) {
+            ForEach(options, id: \.self) { option in
+                Button(option) {
+                    selection.wrappedValue = option
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .foregroundStyle(.primary)
+                .background(
+                    selection.wrappedValue == option
+                        ? Color.accentColor.opacity(0.3)
+                        : Color.secondary.opacity(0.12)
+                )
+                .clipShape(Capsule())
+            }
+        }
+    }
+
+    private func advanceExpression() {
+        if sleepMode {
+            selectedExpression = "Sleepy"
+            return
+        }
+        let index = expressions.firstIndex(of: selectedExpression) ?? 0
+        selectedExpression = expressions[(index + 1) % expressions.count]
     }
 
     private func startEyes() {
         let attributes = EyesAttributes(style: selectedStyle)
-        let state = EyesAttributes.ContentState(style: selectedStyle)
         do {
-            _ = try Activity.request(
+            let activity = try Activity.request(
                 attributes: attributes,
-                content: ActivityContent(state: state, staleDate: nil),
+                content: ActivityContent(state: currentState, staleDate: Date().addingTimeInterval(90)),
                 pushType: nil
             )
+            activityID = activity.id
             isRunning = true
         } catch {
             print("Failed to start Live Activity: \(error)")
         }
     }
 
-    private func stopEyes() {
+    private func updateEyes() {
+        guard isRunning else { return }
+        let state = currentState
+        let id = activityID
         Task {
-            for activity in Activity<EyesAttributes>.activities {
+            for activity in Activity<EyesAttributes>.activities where id == nil || activity.id == id {
+                await activity.update(
+                    ActivityContent(state: state, staleDate: Date().addingTimeInterval(90))
+                )
+            }
+        }
+    }
+
+    private func stopEyes() {
+        let id = activityID
+        isRunning = false
+        activityID = nil
+        Task {
+            for activity in Activity<EyesAttributes>.activities where id == nil || activity.id == id {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
-            isRunning = false
         }
     }
 }
