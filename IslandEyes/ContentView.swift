@@ -23,8 +23,8 @@ struct ContentView: View {
         [.pink, .orange],
         [.cyan, .blue],
         [.purple, .pink],
-        [.mint, .teal],
-        [.orange, .yellow],
+        [.teal, .blue],
+        [.orange, .pink],
         [.indigo, .cyan]
     ]
 
@@ -50,8 +50,8 @@ struct ContentView: View {
                             colors: [.pink, .orange]) {
                     chipGrid(options: expressions, selection: $selectedExpression)
                     Text("Expressions cycle automatically every 30 seconds while running.")
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.75))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.white)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 sectionCard(title: "Eyepatch Accessory", icon: "sparkles",
@@ -98,19 +98,19 @@ struct ContentView: View {
                 colors: [
                     Color(red: 0.07, green: 0.08, blue: 0.24),
                     Color(red: 0.32, green: 0.12, blue: 0.52),
-                    Color(red: 0.72, green: 0.20, blue: 0.48)
+                    Color(red: 0.45, green: 0.12, blue: 0.34)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
             orb(colors: [.cyan, .blue], size: 320,
-                x: drift ? -110 : -170, y: drift ? -300 : -360, opacity: 0.55)
+                x: drift ? -110 : -170, y: drift ? -300 : -360, opacity: 0.30)
             orb(colors: [.pink, .orange], size: 300,
-                x: drift ? 180 : 120, y: drift ? -140 : -60, opacity: 0.50)
+                x: drift ? 180 : 120, y: drift ? -140 : -60, opacity: 0.28)
             orb(colors: [.purple, .indigo], size: 340,
-                x: drift ? -150 : -90, y: drift ? 300 : 380, opacity: 0.55)
+                x: drift ? -150 : -90, y: drift ? 300 : 380, opacity: 0.30)
             orb(colors: [.mint, .cyan], size: 220,
-                x: drift ? 130 : 190, y: drift ? 430 : 360, opacity: 0.35)
+                x: drift ? 130 : 190, y: drift ? 430 : 360, opacity: 0.20)
             sparkle(x: -140, y: -300, size: 16)
             sparkle(x: 150, y: -210, size: 12)
             sparkle(x: 120, y: 240, size: 14)
@@ -155,16 +155,16 @@ struct ContentView: View {
                 )
                 .shadow(color: .purple.opacity(0.55), radius: 14, y: 5)
             Text("Free Dynamic Island anime eyes for iPhone")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.white.opacity(0.88))
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
             Text("100% FREE  •  NO LOGIN  •  NO PAYMENTS")
-                .font(.caption.weight(.heavy))
+                .font(.footnote.weight(.heavy))
                 .kerning(0.6)
                 .foregroundStyle(.yellow)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(Color.white.opacity(0.14), in: Capsule())
+                .background(Color.black.opacity(0.55), in: Capsule())
                 .overlay(
                     Capsule().stroke(
                         LinearGradient(colors: [.yellow.opacity(0.9), .pink.opacity(0.9)],
@@ -184,9 +184,9 @@ struct ContentView: View {
                     .scaleEffect(isRunning && pulse ? 1.45 : 1)
                     .shadow(color: isRunning ? .green.opacity(0.9) : .clear, radius: 6)
                 Text(isRunning ? "LIVE ON YOUR ISLAND" : "LIVE PREVIEW")
-                    .font(.caption.weight(.heavy))
+                    .font(.footnote.weight(.heavy))
                     .kerning(1.4)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white)
             }
 
             ZStack {
@@ -202,7 +202,7 @@ struct ContentView: View {
                 Text(currentState.eyesText)
                     .font(.system(size: 58))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .minimumScaleFactor(0.8)
                     .padding(.horizontal, 46)
                     .padding(.vertical, 24)
                     .background(
@@ -238,7 +238,7 @@ struct ContentView: View {
                 .minimumScaleFactor(0.75)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 9)
-                .background(Color.white.opacity(0.16), in: Capsule())
+                .background(Color.black.opacity(0.50), in: Capsule())
                 .overlay(Capsule().stroke(Color.white.opacity(0.35), lineWidth: 1))
                 .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
         }
@@ -273,7 +273,7 @@ struct ContentView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .background(Color.white.opacity(0.10),
+        .background(Color.black.opacity(0.42),
                     in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
@@ -325,7 +325,7 @@ struct ContentView: View {
                                        startPoint: .leading, endPoint: .trailing)
                     )
                 } else {
-                    Capsule().fill(Color.white.opacity(0.14))
+                    Capsule().fill(Color.black.opacity(0.45))
                 }
             }
             .overlay(
@@ -360,8 +360,8 @@ struct ContentView: View {
                     .font(.headline.weight(.bold))
                     .foregroundStyle(.white)
                 Text("Restful sleepy eyes, right on your Island")
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.white)
             }
             Spacer()
             Toggle("", isOn: $sleepMode)
@@ -370,7 +370,7 @@ struct ContentView: View {
         }
         .padding(18)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .background(Color.white.opacity(0.10),
+        .background(Color.black.opacity(0.42),
                     in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
@@ -435,7 +435,7 @@ struct ContentView: View {
             Image(systemName: "waveform.path.ecg")
                 .font(.system(size: 13, weight: .bold))
             Text("Live Activity running — updating every 30 seconds")
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 16)

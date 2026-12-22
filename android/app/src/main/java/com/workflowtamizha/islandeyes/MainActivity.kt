@@ -28,8 +28,8 @@ class MainActivity : Activity() {
         intArrayOf(Color.rgb(255, 90, 140), Color.rgb(255, 165, 45)),
         intArrayOf(Color.rgb(0, 190, 220), Color.rgb(60, 110, 255)),
         intArrayOf(Color.rgb(160, 80, 255), Color.rgb(255, 90, 180)),
-        intArrayOf(Color.rgb(30, 220, 180), Color.rgb(0, 170, 190)),
-        intArrayOf(Color.rgb(255, 140, 40), Color.rgb(255, 210, 60)),
+        intArrayOf(Color.rgb(13, 148, 136), Color.rgb(2, 132, 199)),
+        intArrayOf(Color.rgb(234, 88, 12), Color.rgb(219, 39, 119)),
         intArrayOf(Color.rgb(90, 90, 240), Color.rgb(0, 200, 230))
     )
 
@@ -89,13 +89,13 @@ class MainActivity : Activity() {
         }
 
         orb(320, intArrayOf(Color.rgb(0, 200, 235), Color.rgb(60, 90, 255)),
-            Gravity.TOP or Gravity.START, -110, -120, 130, 55f, 40f, 7000)
+            Gravity.TOP or Gravity.START, -110, -120, 70, 55f, 40f, 7000)
         orb(300, intArrayOf(Color.rgb(255, 90, 160), Color.rgb(255, 150, 60)),
-            Gravity.TOP or Gravity.END, -100, 90, 120, -48f, 60f, 8200)
+            Gravity.TOP or Gravity.END, -100, 90, 65, -48f, 60f, 8200)
         orb(340, intArrayOf(Color.rgb(150, 70, 255), Color.rgb(80, 60, 220)),
-            Gravity.BOTTOM or Gravity.START, -120, -110, 130, 62f, -44f, 7600)
+            Gravity.BOTTOM or Gravity.START, -120, -110, 70, 62f, -44f, 7600)
         orb(220, intArrayOf(Color.rgb(40, 230, 190), Color.rgb(0, 190, 220)),
-            Gravity.BOTTOM or Gravity.END, -70, 130, 95, -40f, -56f, 6400)
+            Gravity.BOTTOM or Gravity.END, -70, 130, 55, -40f, -56f, 6400)
 
         // ---- Scrollable content above the orbs ----
         val scroll = ScrollView(this).apply {
@@ -134,9 +134,9 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(18), dp(18), dp(18))
             background = GradientDrawable().apply {
-                setColor(Color.argb(42, 255, 255, 255))
+                setColor(Color.argb(225, 12, 10, 32))
                 cornerRadius = dp(26).toFloat()
-                setStroke(dp(1), Color.argb(115, 255, 255, 255))
+                setStroke(dp(1), Color.argb(242, 255, 255, 255))
             }
             elevation = dp(8).toFloat()
             layoutParams = LinearLayout.LayoutParams(
@@ -176,14 +176,14 @@ class MainActivity : Activity() {
         })
         content.addView(TextView(this).apply {
             text = "100% FREE  •  NO LOGIN  •  NO PAYMENTS"
-            textSize = 12f
+            textSize = 14f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             letterSpacing = 0.06f
             setTextColor(Color.rgb(255, 220, 110))
             gravity = Gravity.CENTER
             setPadding(dp(18), dp(9), dp(18), dp(9))
             background = rounded(
-                intArrayOf(Color.argb(46, 255, 255, 255), Color.argb(46, 255, 255, 255)),
+                intArrayOf(Color.argb(200, 0, 0, 0), Color.argb(200, 0, 0, 0)),
                 999f, 1, Color.argb(170, 255, 190, 90)
             )
             layoutParams = LinearLayout.LayoutParams(
@@ -195,7 +195,7 @@ class MainActivity : Activity() {
         // ---- Glowing pill preview ----
         content.addView(TextView(this).apply {
             text = "●  LIVE PREVIEW"
-            textSize = 12f
+            textSize = 14f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             letterSpacing = 0.14f
             setTextColor(Color.argb(220, 255, 255, 255))
@@ -241,8 +241,8 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             setPadding(dp(20), dp(10), dp(20), dp(10))
             background = rounded(
-                intArrayOf(Color.argb(56, 255, 255, 255), Color.argb(38, 255, 255, 255)),
-                999f, 1, Color.argb(120, 255, 255, 255)
+                intArrayOf(Color.argb(210, 0, 0, 0), Color.argb(210, 0, 0, 0)),
+                999f, 1, Color.argb(242, 255, 255, 255)
             )
             elevation = dp(6).toFloat()
             layoutParams = LinearLayout.LayoutParams(
@@ -266,7 +266,7 @@ class MainActivity : Activity() {
                     Color.argb(235, 255, 255, 255))
             } else {
                 rounded(
-                    intArrayOf(Color.argb(40, 255, 255, 255), Color.argb(28, 255, 255, 255)),
+                    intArrayOf(Color.argb(200, 0, 0, 0), Color.argb(200, 0, 0, 0)),
                     999f, 1, Color.argb(90, 255, 255, 255)
                 )
             }
@@ -339,8 +339,8 @@ class MainActivity : Activity() {
         addChipRows(moodCard, moods, moodChips) { mi = it }
         moodCard.addView(TextView(this).apply {
             text = "Tap a chip, or use the buttons below to cycle."
-            textSize = 12.5f
-            setTextColor(Color.argb(200, 255, 255, 255))
+            textSize = 14f
+            setTextColor(Color.argb(242, 255, 255, 255))
             setPadding(dp(2), dp(14), 0, 0)
         })
         content.addView(moodCard)
@@ -354,7 +354,7 @@ class MainActivity : Activity() {
                 setAllCaps(false)
                 setTextColor(Color.WHITE)
                 setPadding(dp(16), dp(16), dp(16), dp(16))
-                background = rounded(colors, 22f, 1, Color.argb(150, 255, 255, 255))
+                background = rounded(colors, 22f, 1, Color.argb(242, 255, 255, 255))
                 elevation = dp(12).toFloat()
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -366,7 +366,7 @@ class MainActivity : Activity() {
         content.addView(
             gradientButton(
                 "Change Eye Style 🎨",
-                intArrayOf(Color.rgb(0, 180, 215), Color.rgb(90, 80, 235))
+                intArrayOf(Color.rgb(2, 132, 199), Color.rgb(90, 80, 235))
             ) { si = (si + 1) % styles.size }
         )
         content.addView(
@@ -379,7 +379,7 @@ class MainActivity : Activity() {
         content.addView(TextView(this).apply {
             text = "Made to be cute — 100% free forever ✨"
             textSize = 13f
-            setTextColor(Color.argb(205, 255, 255, 255))
+            setTextColor(Color.argb(242, 255, 255, 255))
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
