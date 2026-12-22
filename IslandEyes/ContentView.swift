@@ -28,22 +28,27 @@ struct ContentView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Text("👀")
+                Text("✨👀✨")
                     .font(.system(size: 64))
                 Text("Island Eyes")
                     .font(.largeTitle.bold())
+                    .foregroundStyle(.white)
                 Text("Free Dynamic Island anime eyes for iPhone")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.85))
                     .multilineTextAlignment(.center)
                 Text("100% free • No login • No payments")
                     .font(.subheadline.bold())
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.yellow)
 
                 Text(currentState.eyesText)
-                    .font(.system(size: 56))
+                    .font(.system(size: 64))
+                    .padding(.horizontal, 44).padding(.vertical, 22)
+                    .background(Color.black, in: Capsule())
+                    .overlay(Capsule().stroke(LinearGradient(colors: [.cyan, .purple, .pink], startPoint: .leading, endPoint: .trailing), lineWidth: 3))
+                    .shadow(color: .purple.opacity(0.5), radius: 18, y: 8)
                 Text(currentState.summaryText)
                     .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.85))
 
                 sectionTitle("Eye Style")
                 chipGrid(options: styles, selection: $selectedStyle)
@@ -52,12 +57,14 @@ struct ContentView: View {
                 chipGrid(options: expressions, selection: $selectedExpression)
                 Text("Expressions cycle automatically every 30 seconds while running.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.85))
 
                 sectionTitle("Eyepatch Accessory")
                 chipGrid(options: accessories, selection: $selectedAccessory)
 
                 Toggle("💤 Fatigue Sleep Mode", isOn: $sleepMode)
+                    .foregroundStyle(.white)
+                    .tint(.pink)
                     .font(.headline)
                     .padding(.vertical, 4)
 
@@ -75,11 +82,12 @@ struct ContentView: View {
                 if isRunning {
                     Text("Live Activity running — updating every 30 seconds")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.85))
                 }
             }
             .padding()
         }
+        .background(LinearGradient(colors: [Color(red: 0.11, green: 0.12, blue: 0.30), Color.purple, Color.pink.opacity(0.85)], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
         .onReceive(timer) { _ in
             guard isRunning else { return }
             advanceExpression()
@@ -97,6 +105,7 @@ struct ContentView: View {
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
             .font(.headline)
+            .foregroundStyle(.white)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -109,11 +118,11 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .foregroundStyle(.primary)
+                .foregroundStyle(.white)
                 .background(
                     selection.wrappedValue == option
-                        ? Color.accentColor.opacity(0.3)
-                        : Color.secondary.opacity(0.12)
+                        ? Color.pink.opacity(0.85)
+                        : Color.white.opacity(0.18)
                 )
                 .clipShape(Capsule())
             }
